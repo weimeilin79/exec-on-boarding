@@ -7,7 +7,7 @@ COPY src ./src
 RUN mvn package -DskipTests
 
 # Stage 2: Run the application
-FROM openjdk:17-jre-slim
+FROM openjdk:17.0.1-jdk-slim
 WORKDIR /app
 COPY --from=build /app/target/mcp-0.0.1-SNAPSHOT.jar .
 EXPOSE 8080
